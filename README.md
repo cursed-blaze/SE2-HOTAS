@@ -20,13 +20,13 @@ The plugin runs inside SE2. All you need for flight controls is one DLL. No sepa
 - Assign roll, pitch, yaw, throttle, strafe, lift, reverse and two camera trim axes.
 - Adjust dead zones, response curves, smoothing and inversion for each flight axis. Roll, pitch and yaw share a rotation limit.
 - Bind controller buttons and change the keys sent to the game.
-- Look around independently using optional OpenTrack head tracking.
+- Use OpenTrack to look around without steering the ship.
 - All 13 SE2 languages. The interface follows the game. Use the language button to override it for this session.
 
 ## Installation
 
-1. Close SE2 and any older HOTAS panel. Back up your save before testing the beta.
-2. Open **Releases → Assets** and download `SE2-HOTAS-2.3.0-beta.3-win-x64.zip`.
+1. Close SE2 and any older HOTAS panel. Disable other flight control plugins and back up your save before testing the beta.
+2. Under **Releases → Assets**, get `SE2-HOTAS-2.3.0-beta.3-win-x64.zip` to play. For the complete buildable project and tests, download `SE2-HOTAS-2.3.0-beta.3-source.zip`.
 3. Extract `SE2-HOTAS.dll` to any folder. The examples below use `D:\Mods`.
 4. In Steam, open **Space Engineers 2 → Properties → General → Launch Options**. Use the full path to your copy of the DLL.
 
@@ -44,11 +44,11 @@ If a path contains spaces, quote the entire argument, for example `"-plugins:D:\
 
 ## First flight
 
-Start the game and open **Settings → HOTAS → Devices**. The clean profile starts with all device slots unused. Select your controllers, click an assignment and move one axis. Check direction and travel under **Axes & curves**, then set up **Buttons**.
+Start the game and open **Settings → HOTAS → Devices**. On first launch, select your controllers, click a binding and move one axis at a time. Check direction and travel under **Axes & curves**, then set up **Buttons**.
 
 Take the pilot seat, close menus, release reverse and bring the throttle to idle. Flight controls engage automatically.
 
-Head tracking and the power switch work with ship power off. Bring the throttle back to idle after restoring power. Release any held trigger before firing. The rotation command returns to zero when you center an axis. The ship still has inertia.
+Head tracking and the power switch work with ship power off. Bring the throttle back to idle after restoring power. Release any held trigger before firing. The rotation command returns to zero when you center the stick or pedals. The ship still has inertia.
 
 For head tracking, start OpenTrack with a tracking source and select **FreeTrack 2.0** output. OpenTrack is optional and installed separately.
 
@@ -64,9 +64,9 @@ With the game closed, replace the DLL to update. To uninstall, remove the HOTAS 
 
 ## Testing and bug reports
 
-Developed with game build **4.1.1.97** with a VIRPIL CDT-AeroMAX, MongoosT-50CM3 and BRD pedals. Multiplayer sessions have not been verified.
+I built this against SE2 **4.1.1.97**. I fly with a VIRPIL CDT-AeroMAX, a MongoosT-50CM3 and BRD pedals. I haven’t tested a full multiplayer session yet.
 
-If something breaks, please open an **Issue** with your game and plugin versions, controller models, other plugins, steps to reproduce, expected result and actual result. For input problems, mention whether the axis moves in the HOTAS tab and whether the ship has power. Attach the relevant lines from `%APPDATA%\SpaceEngineers2\Virpil.SE2Flight.log` after removing personal paths.
+If something breaks, please open an [issue](https://github.com/cursed-blaze/SE2-HOTAS/issues) with your game and plugin versions, controller models, other plugins, steps to reproduce, expected result and actual result. For input problems, mention whether the axis moves in the HOTAS tab and whether the ship has power. Attach the relevant lines from `%APPDATA%\SpaceEngineers2\Virpil.SE2Flight.log` after removing personal paths.
 
 Unofficial community project. Uses Harmony by Andreas Pardeike under the MIT license.
 
@@ -76,7 +76,7 @@ Unofficial community project. Uses Harmony by Andreas Pardeike under the MIT lic
 
 **Space Engineers 2 · 2.3.0-beta.3 · Windows x64 · Steam**
 
-Изначально делал под свой комплект. Хотелось рулить РУСом и педалями, крутить головой через OpenTrack и тут же, сидя в кабине, подправить кривые под конкретный пепелац. В итоге всё это живёт в самой игре. Откройте **Настройки → HOTAS**.
+Изначально делал под свой комплект. Хотелось летать на полноценном HOTAS, крутить головой через OpenTrack и тут же, сидя в кабине, подправить кривые под конкретный пепелац. В итоге всё это живёт в самой игре. Откройте **Настройки → HOTAS**.
 
 Для управления нужна одна DLL. Отдельная панель и виртуальный джойстик не нужны.
 
@@ -95,8 +95,8 @@ Unofficial community project. Uses Harmony by Andreas Pardeike under the MIT lic
 
 ## Установка
 
-1. Закройте игру. Если пользовались старой панелью HOTAS, закройте и её. Перед тестированием беты сделайте копию сохранения.
-2. В разделе **Releases → Assets** скачайте `SE2-HOTAS-2.3.0-beta.3-win-x64.zip`.
+1. Закройте игру и старую панель HOTAS, если она запущена. Отключите другие плагины управления полётом и сделайте резервную копию сохранения.
+2. В разделе **Releases → Assets** скачайте `SE2-HOTAS-2.3.0-beta.3-win-x64.zip` для игры. Весь проект с исходниками и тестами лежит отдельно в `SE2-HOTAS-2.3.0-beta.3-source.zip`.
 3. Распакуйте `SE2-HOTAS.dll` в любую удобную папку. В примерах используется `D:\Mods`.
 4. В Steam откройте **Space Engineers 2 → Свойства → Общие → Параметры запуска**. Укажите полный путь к своей DLL.
 
@@ -104,7 +104,7 @@ Unofficial community project. Uses Harmony by Andreas Pardeike under the MIT lic
 -plugins:D:\Mods\SE2-HOTAS.dll
 ```
 
-Если уже используете SE2Online, оставьте его первым и добавьте HOTAS через точку с запятой в тот же параметр `-plugins:`. Остальные параметры запуска сохраните.
+Если уже используете SE2Online, оставьте его первым. В конце списка `-plugins:` добавьте путь к HOTAS через точку с запятой. Остальные параметры запуска сохраните.
 
 ```text
 -plugins:C:\SE2Online\Y51_SE2Online.dll;D:\Mods\SE2-HOTAS.dll
@@ -114,7 +114,7 @@ Unofficial community project. Uses Harmony by Andreas Pardeike under the MIT lic
 
 ## Первый полёт
 
-Запустите игру, откройте **Настройки → HOTAS** и перейдите в **Устройства**. При первом запуске устройства ещё не выбраны. Выберите контроллеры, нажмите на назначение и отклоните одну ось. Проверьте направление и ход в разделе **Оси и кривые**, затем настройте **Кнопки**.
+Откройте **Настройки → HOTAS → Устройства**. Выберите контроллеры, нажмите на нужное назначение и отклоните одну ось. Проверьте направление и ход в разделе **Оси и кривые**, затем настройте **Кнопки**.
 
 Уберите тягу на ноль, отпустите реверс, сядьте в кресло пилота и закройте меню. Управление подхватится автоматически.
 
@@ -134,9 +134,9 @@ Unofficial community project. Uses Harmony by Andreas Pardeike under the MIT lic
 
 ## Тестирование и ошибки
 
-Разрабатывал под версию игры **4.1.1.97** с VIRPIL CDT-AeroMAX, MongoosT-50CM3 и педалями BRD. Полноценная сетевая сессия пока не проверена.
+Сборка под SE2 **4.1.1.97**. Сам летаю на VIRPIL CDT-AeroMAX, MongoosT-50CM3 и педалях BRD. В мультиплеере пока не проверял.
 
-Нашли баг? Заведите тему в **Issues**. Напишите, на чём летаете, какие версии игры и плагина стоят, какие ещё плагины подключены. Дальше по шагам — что сделали, чего ждали и что получилось.
+Нашли баг? Заведите тему в [Issues](https://github.com/cursed-blaze/SE2-HOTAS/issues). Напишите, на чём летаете, какие версии игры и плагина стоят, какие ещё плагины подключены. Дальше по шагам - что сделали, чего ждали и что получилось.
 
 Если ось видна в настройках, а корабль на неё не реагирует, так и напишите. Уточните, было ли включено питание. Очень помогут несколько строк из `%APPDATA%\SpaceEngineers2\Virpil.SE2Flight.log`. Личные пути перед отправкой лучше убрать.
 
